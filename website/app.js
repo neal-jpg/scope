@@ -37,13 +37,11 @@ async function loadRelease() {
     const response = await fetch('release.json', { cache: 'no-cache' });
     if (!response.ok) return;
     const release = await response.json();
-    const url = new URL(release.downloadUrl);
-    if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !url.pathname.startsWith('/neal-jpg/scope/releases/download/')) return;
-    const notes = new URL(release.releaseUrl);
-    if (notes.protocol !== 'https:' || notes.hostname !== 'github.com' || !notes.pathname.startsWith('/neal-jpg/scope/releases/')) return;
+    const url = new URL(release.downloadUrl, location.href);
+    const downloads = new URL('downloads/', location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith(downloads.pathname)) return;
     document.getElementById('mac-download').href = url.href;
-    document.getElementById('release-notes').href = notes.href;
-    document.getElementById('release-description').textContent = `Version ${String(release.version).replace(/^v/, '')} · Apple silicon`;
+    document.getElementById('release-description').textContent = `Version ${release.version}${release.build ? ` · Build ${release.build}` : ''} · Apple silicon`;
     const format = url.pathname.toLowerCase().endsWith('.dmg') ? 'DMG' : 'ZIP';
     const size = Number.isFinite(release.size) && release.size > 0 ? ` · ${(release.size / 1_000_000).toFixed(1)} MB` : '';
     document.getElementById('release-size').textContent = `Apple silicon (M1 or later) · ${format} download${size}`;

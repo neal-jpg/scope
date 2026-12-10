@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import urllib.request
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "website"
@@ -43,7 +44,19 @@ def prepare():
         asset = mac_asset(release.get("assets", []))
         if not asset:
             raise RuntimeError("Latest release has no Apple silicon Mac ZIP or DMG. Refusing to publish a stale download.")
-        metadata = {"version": release["tag_name"].removeprefix("v"), "downloadUrl": asset["browser_download_url"], "releaseUrl": release["html_url"], "size": asset["size"], "architecture": "arm64", "minimumMacOS": "15.0"}
+        tag = release["tag_name"]
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", tag) or Path(asset["name"]).name != asset["name"]:
+            raise RuntimeError("Invalid release asset path")
+        relative = Path("downloads") / tag / asset["name"]
+        destination = OUTPUT / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(asset["browser_download_url"], timeout=120) as response, destination.open("wb") as target:
+            shutil.copyfileobj(response, target)
+        digest = hashlib.sha256(destination.read_bytes()).hexdigest()
+        if destination.stat().st_size != asset["size"] or asset.get("digest") not in (None, "sha256:" + digest):
+            raise RuntimeError("Downloaded app failed size or SHA-256 verification")
+        version, _, build = tag.removeprefix("v").partition("-build.")
+        metadata = {"version": version, "build": build, "downloadUrl": relative.as_posix(), "size": asset["size"], "sha256": digest, "architecture": "arm64", "minimumMacOS": "15.0"}
         (OUTPUT / "release.json").write_text(json.dumps(metadata, indent=2) + "\n")
         print(f"Download: {asset['name']} ({asset['size']} bytes)")
     (OUTPUT / ".nojekyll").touch()

@@ -2,7 +2,8 @@ import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
-import { copyFile, writeFile } from 'node:fs/promises';
+import { copyFile, writeFile, readFile, stat } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -46,5 +47,6 @@ await build({
   build:{outDir:output,emptyOutDir:true,sourcemap:false,chunkSizeWarningLimit:1500},
 });
 for (const name of ['scope-white.png','scope-blue.png']) await copyFile(join(root,'public',name),join(output,name));
-await writeFile(join(output,'build.json'),JSON.stringify({builtAt:new Date().toISOString(),source:'Scope React browser interface',storage:'isolated local browser storage',nativeFeatures:false},null,2)+'\n');
+const executable = join(root,'src-tauri/target/release/bundle/macos/Scope.app/Contents/MacOS/scope');
+await writeFile(join(output,'build.json'),JSON.stringify({builtAt:new Date().toISOString(),source:'Scope React browser interface',nativeExecutableSha256:createHash('sha256').update(await readFile(executable)).digest('hex'),nativeBuiltAt:(await stat(executable)).mtime.toISOString(),storage:'isolated local browser storage',nativeFeatures:false},null,2)+'\n');
 console.log(`Built live demo: ${resolve(output)}`);
