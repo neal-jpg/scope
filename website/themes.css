@@ -16,6 +16,19 @@
 .demo-invitation .demo-invitation-note { font-size:13px; margin-bottom:0; }
 .demo-invitation>.button { flex:none; }
 .hero-actions { gap:14px; }
+.connections.integrations-spotlight { padding:52px 48px 35px; margin-bottom:90px; background:var(--surface-tint); border:1px solid var(--line); border-radius:16px; }
+.integrations-spotlight h2 { font-size:40px; letter-spacing:-1.5px; margin-bottom:20px; }
+.integrations-spotlight>p:not(.eyebrow) { max-width:650px; }
+.integration-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; text-align:left; margin:36px 0 25px; }
+.integration-cards article { padding:27px; background:var(--surface); border:1px solid var(--line); border-radius:11px; }
+.integration-symbol { display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--line); border-radius:11px; background:var(--paper); font-size:29px; margin-bottom:20px; }
+.integration-symbol.integration-calendar { border-top:7px solid #e77c7c; font-size:21px; color:var(--ink); }
+.integration-capability { display:block; color:var(--blue); font-size:12px; font-weight:650; letter-spacing:.7px; margin-bottom:9px; }
+.integration-cards h3 { font:700 23px var(--display); letter-spacing:-.6px; margin-bottom:12px; }
+.integration-cards p { color:var(--muted); font-size:16px; line-height:1.8; margin:0; }
+[data-theme='dark'] .integration-symbol.integration-reminders { color:#90c1ff; }
+[data-theme='dark'] .integration-symbol.integration-slack { color:#c3b3f1; }
+[data-theme='dark'] .integration-symbol.integration-gmail { color:#f4a49e; }
 .graph-feature { display:flex; align-items:center; gap:22px; padding:30px 0 0; margin-top:36px; border-top:1px solid var(--line); }
 .graph-feature>.feature-icon { margin:0; flex:none; }
 .graph-feature h3 { font:700 20px var(--display); margin-bottom:10px; letter-spacing:-.5px; }
@@ -130,3 +143,18 @@
 @media(max-width:950px) { .site-header nav { gap:18px; }.demo-invitation { gap:28px; padding:28px; }.demo-invitation h2 { font-size:23px; } }
 @media(max-width:800px) { .site-header nav { display:none; }.demo-invitation { align-items:flex-start; flex-direction:column; }.hero-actions { gap:12px; } }
 @media(max-width:600px) { .header-actions { gap:8px; }.site-theme-toggle { width:37px; height:37px; padding:9px; }.site-header .button-small { padding-inline:10px; font-size:10px; }.site-header .wordmark { font-size:23px; }.hero-actions>.button { padding-inline:17px; font-size:13px; }.hero-compatibility { font-size:11px; line-height:1.8; }.hero-compatibility>span { margin-inline:3px; }.demo-invitation { padding:24px; margin-top:35px; gap:22px; }.demo-invitation h2 { font-size:24px; }.demo-invitation .demo-invitation-note { font-size:13px; } }
+
+@media(max-width:1000px) {
+  .site-header { flex-wrap:wrap; }
+  .site-header nav { display:flex; flex-basis:100%; order:3; flex-direction:row; gap:26px; overflow-x:auto; white-space:nowrap; padding:9px 1px 2px; }
+  .site-header nav a { flex:none; font-size:14px; padding-block:5px; }
+}
+@media(max-width:600px) {
+  .connections.integrations-spotlight { padding:32px 21px 27px; margin-bottom:60px; }
+  .integrations-spotlight h2 { font-size:29px; letter-spacing:-1px; }
+  .integration-cards { grid-template-columns:1fr; gap:15px; margin-top:28px; }
+  .integration-cards article { padding:23px; }
+  .integration-cards h3 { font-size:22px; }
+  .site-header nav { flex-wrap:wrap; overflow:visible; gap:4px 18px; }
+  .site-header nav a { font-size:12px; }
+}
