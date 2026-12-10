@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "downloadUrl": "https://github.com/neal-jpg/scope/releases/download/v0.1.0/Scope-macOS-arm64.zip",
+  "releaseUrl": "https://github.com/neal-jpg/scope/releases/tag/v0.1.0",
+  "architecture": "arm64",
+  "minimumMacOS": "15.0",
+  "size": 11668656
+}

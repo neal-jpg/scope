@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /scope/
+Disallow: /scope/assets/social-card.html
+Sitemap: https://neal-jpg.github.io/scope/sitemap.xml
