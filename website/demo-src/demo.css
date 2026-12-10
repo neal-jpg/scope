@@ -1,0 +1,40 @@
+:root { --demo-bar-height:58px; }
+body { padding-top:var(--demo-bar-height); background:var(--canvas,#f8f9fc); }
+.app-shell { min-height:calc(100dvh - var(--demo-bar-height)); }
+.app-shell .sidebar { top:var(--demo-bar-height); height:calc(100dvh - var(--demo-bar-height)); }
+.app-shell .topbar { top:var(--demo-bar-height); }
+body .messages-sidebar { top:var(--demo-bar-height)!important; height:calc(100dvh - var(--demo-bar-height))!important; }
+.demo-toolbar { position:fixed; inset:0 0 auto; height:var(--demo-bar-height); display:flex; align-items:center; gap:15px; padding:0 22px; border-bottom:1px solid #d8e0f4; background:#eaf0ff; color:#293a64; z-index:1100; font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.demo-home { display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit; font-size:18px; font-weight:750; letter-spacing:-.6px; }
+.demo-home img { border-radius:6px; }
+.demo-label { border:1px solid #c2cfee; border-radius:4px; padding:4px 6px; color:#4963a4; font-size:10px; font-weight:650; letter-spacing:.6px; white-space:nowrap; }
+.demo-toolbar>p { margin:0; font-size:12px; color:#68789d; }
+.demo-toolbar-actions { display:flex; align-items:center; gap:7px; margin-left:auto; }
+.demo-toolbar-actions>button,.demo-toolbar-actions>a { display:inline-flex; align-items:center; justify-content:center; min-height:33px; border:1px solid #cbd6ee; border-radius:6px; background:#f9fbff; padding:6px 10px; color:#435a90; font-size:12px; text-decoration:none; cursor:pointer; }
+.demo-toolbar-actions>.demo-download { background:#3355bf; color:white; border-color:#3355bf; }
+.demo-toolbar-actions>.demo-theme-toggle { width:34px; padding:4px; font-size:19px; }
+.theme-sun { display:none; }
+[data-theme='dark'] .theme-sun { display:block; }
+[data-theme='dark'] .theme-moon { display:none; }
+.demo-dialog { width:min(520px,calc(100% - 32px)); padding:30px; border:1px solid var(--line); border-radius:13px; background:var(--panel,#fff); color:var(--ink,#202238); box-shadow:0 15px 80px #0003; font:16px/1.8 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+.demo-dialog::backdrop { background:#111c3c80; backdrop-filter:blur(3px); }
+.demo-dialog h2 { font-size:24px; line-height:1.4; letter-spacing:-.5px; margin-top:0; }
+.demo-dialog p { color:var(--muted); }
+.demo-dialog form { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:25px; }
+.demo-dialog button,.demo-recovery button,.demo-recovery a { padding:10px 15px; border:1px solid var(--line); border-radius:7px; background:var(--panel,#fff); color:var(--ink); cursor:pointer; font-size:14px; text-decoration:none; }
+.demo-dialog .demo-confirm { color:white; background:#455eb6; border-color:#455eb6; }
+.demo-recovery { max-width:600px; margin:80px auto; padding:30px; font:16px/1.8 system-ui; color:var(--ink); }
+.demo-recovery button,.demo-recovery a { display:inline-block; margin:10px 10px 0 0; }
+.demo-mac-feature { margin:20px 0; max-width:700px; padding:28px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); }
+.demo-mac-feature>span { display:block; font-size:30px; color:var(--accent); margin-bottom:18px; }
+.demo-mac-feature h2 { font-size:24px; letter-spacing:-.5px; }
+.demo-mac-feature p { font-size:16px; line-height:1.8; color:var(--muted); }
+.demo-mac-feature a { display:inline-block; color:var(--accent); font-size:14px; text-underline-offset:4px; }
+[data-theme='dark'] .demo-toolbar { background:#253455; color:#dce6ff; border-color:#405278; }
+[data-theme='dark'] .demo-label { color:#c4d4ff; border-color:#5b6f9e; }
+[data-theme='dark'] .demo-toolbar>p { color:#b3c2e2; }
+[data-theme='dark'] .demo-toolbar-actions>button { background:#303f60; border-color:#526487; color:#d7e2ff; }
+[data-theme='dark'] .demo-toolbar-actions>.demo-download { background:#617dd5; border-color:#617dd5; color:#fff; }
+@media(max-width:1050px) { .demo-toolbar>p>span { display:none; }.demo-toolbar { gap:11px; padding-inline:16px; } }
+@media(max-width:760px) { .demo-toolbar>p { display:none; }.demo-toolbar { padding-inline:12px; gap:9px; }.demo-toolbar-actions>button { padding-inline:8px; }.demo-toolbar-actions { gap:5px; }.demo-label { font-size:9px; }.demo-home>span { display:none; } }
+@media(max-width:450px) { .demo-toolbar-actions>.demo-download { display:none; }.demo-toolbar { padding-inline:10px; }.demo-dialog { padding:23px; }.demo-dialog h2 { font-size:21px; } }

@@ -1,6 +1,20 @@
 # Scope launch page
 
-Static launch page hosted at https://neal-jpg.github.io/scope/ with GitHub Pages. The website is independent of the desktop app; only `website/` is deployed. Workspace illustrations use fictional sample data.
+Launch page and live browser demo hosted at https://neal-jpg.github.io/scope/ with GitHub Pages. Only `website/` is deployed. Illustrations and the editable demo use fictional sample data.
+
+The theme button switches between light and dark, remembers the visitor’s choice, and follows their system preference until they choose. The demo shares that theme preference.
+
+## Live demo
+
+`demo/` is a prebuilt static bundle of Scope’s real React interface. `demo-src/` contains its entry point, fictional seed workspace, and toolbar. Projects, people, tasks, notes, sample meetings, timers, and the Graph use the app’s browser storage implementation. All app storage is scoped under `scope-public-demo-v1:`; reset clears only those keys. AI processing, audio recording, and service connection controls are replaced with Mac-only notices in the demo build. Source maps are not published and no native app data or credentials are included.
+
+Rebuild from a Scope desktop app checkout with its dependencies installed:
+
+```sh
+node website/scripts/build-demo.mjs
+```
+
+Commit the regenerated `website/demo/` alongside demo source changes. GitHub Pages deploys the checked-in bundle, so publishing the site does not require the native app source or a Rust toolchain. `demo-src/` and build scripts are excluded from the deployed artifact.
 
 Preview from the repository root:
 
@@ -16,5 +30,7 @@ Local checks:
 
 ```sh
 node --check website/app.js
+node --check website/theme.js
+node --test website/scripts/demo-storage.test.mjs
 python3 website/scripts/prepare-site.py
 ```

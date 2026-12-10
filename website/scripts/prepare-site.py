@@ -30,7 +30,9 @@ def mac_asset(assets):
 def prepare():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
-    shutil.copytree(SITE, OUTPUT, ignore=shutil.ignore_patterns("scripts", "README.md", "__pycache__"))
+    if not (SITE / "demo" / "index.html").exists():
+        raise RuntimeError("The live demo is missing. Run node website/scripts/build-demo.mjs before publishing.")
+    shutil.copytree(SITE, OUTPUT, ignore=shutil.ignore_patterns("scripts", "demo-src", "README.md", "__pycache__"))
     if os.environ.get("GITHUB_ACTIONS") == "true":
         headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "Scope-Pages"}
         if os.environ.get("GH_TOKEN"):
