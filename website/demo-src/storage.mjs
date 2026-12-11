@@ -12,11 +12,17 @@ export function createDemoStorage(storage, prefix = DEMO_PREFIX) {
     },
     setItem(key, value) {
       memory.set(key, String(value));
-      try { storage?.setItem(prefix + key, String(value)); } catch { /* In-memory session. */ }
+      try {
+        if (storage) {
+          storage.setItem(prefix + key, String(value));
+          // Read successful writes from storage so other windows' edits stay visible.
+          memory.delete(key);
+        }
+      } catch { /* In-memory session. */ }
     },
     removeItem(key) {
-      memory.delete(key);
-      try { storage?.removeItem(prefix + key); } catch { /* In-memory session. */ }
+      memory.set(key, null);
+      try { if (storage) { storage.removeItem(prefix + key); memory.delete(key); } } catch { /* In-memory session. */ }
     },
     clear() {
       memory.clear();

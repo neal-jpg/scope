@@ -1,9 +1,10 @@
 :root { --demo-bar-height:58px; }
 body { padding-top:var(--demo-bar-height); background:var(--canvas,#f8f9fc); }
 .app-shell { min-height:calc(100dvh - var(--demo-bar-height)); }
-.app-shell .sidebar { top:var(--demo-bar-height); height:calc(100dvh - var(--demo-bar-height)); }
+.app-shell .sidebar,.app-shell.sidebar-collapsed .sidebar.sidebar-peek { top:calc(var(--demo-bar-height) + var(--window-chrome-height)); height:calc(100dvh - var(--demo-bar-height) - var(--window-chrome-height)); }
 .app-shell .topbar { top:var(--demo-bar-height); }
-body .messages-sidebar { top:var(--demo-bar-height)!important; height:calc(100dvh - var(--demo-bar-height))!important; }
+body .app-shell .messages-sidebar { top:calc(var(--demo-bar-height) + var(--window-chrome-height)); height:calc(100dvh - var(--demo-bar-height) - var(--window-chrome-height)); }
+body.scope-portal-body { padding-top:0; }
 .demo-toolbar { position:fixed; inset:0 0 auto; height:var(--demo-bar-height); display:flex; align-items:center; gap:15px; padding:0 22px; border-bottom:1px solid #d8e0f4; background:#eaf0ff; color:#293a64; z-index:1100; font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
 .demo-home { display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit; font-size:18px; font-weight:750; letter-spacing:-.6px; }
 .demo-home img { border-radius:6px; }

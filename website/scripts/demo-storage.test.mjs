@@ -52,3 +52,17 @@ test('session edits override older saved data when storage runs out of space', (
   demo.setItem('record','new session edit');
   assert.equal(demo.getItem('record'),'new session edit');
 });
+
+test('workspace and Portal observe each other’s timer updates without stale cached writes', () => {
+  const browser = localStorage();
+  const workspace = createDemoStorage(browser);
+  const portal = createDemoStorage(browser);
+  workspace.setItem('operations', 'timer started in workspace');
+  assert.equal(portal.getItem('operations'), 'timer started in workspace');
+  portal.setItem('operations', 'timer stopped in Portal');
+  assert.equal(workspace.getItem('operations'), 'timer stopped in Portal');
+  workspace.setItem('operations', 'another task started');
+  assert.equal(portal.getItem('operations'), 'another task started');
+  workspace.removeItem('operations');
+  assert.equal(portal.getItem('operations'), null);
+});
