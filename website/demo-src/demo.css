@@ -1,6 +1,8 @@
 :root { --demo-bar-height:58px; }
 body { padding-top:var(--demo-bar-height); background:var(--canvas,#f8f9fc); }
+body:not(.scope-portal-body) #root { min-height:calc(100dvh - var(--demo-bar-height)); }
 .app-shell { min-height:calc(100dvh - var(--demo-bar-height)); }
+.app-shell .main { height:calc(100dvh - var(--demo-bar-height)); }
 .app-shell .sidebar,.app-shell.sidebar-collapsed .sidebar.sidebar-peek { top:calc(var(--demo-bar-height) + var(--window-chrome-height)); height:calc(100dvh - var(--demo-bar-height) - var(--window-chrome-height)); }
 .app-shell .topbar { top:var(--demo-bar-height); }
 body .app-shell .messages-sidebar { top:calc(var(--demo-bar-height) + var(--window-chrome-height)); height:calc(100dvh - var(--demo-bar-height) - var(--window-chrome-height)); }

@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-14T15:29:55.903Z",
+  "builtAt": "2026-12-14T18:53:22.916Z",
   "source": "Scope React browser interface",
-  "nativeExecutableSha256": "1ab3cb5c2c0f3cb56f343c4937ecf58cd8681ebf15e566f44769f310a020beca",
-  "nativeBuiltAt": "2026-12-14T15:28:38.591Z",
+  "nativeExecutableSha256": "a8cc04cdf7256d0678c6c0cb6ae5a2c8091c080b3ca4124bba4b6cb0ca9e5e0d",
+  "nativeBuiltAt": "2026-12-14T18:33:56.351Z",
   "storage": "isolated local browser storage",
   "nativeFeatures": false
 }
