@@ -24,6 +24,8 @@ python3 -m http.server 8341 --directory website --bind 127.0.0.1
 
 Publishing a release or editing the site on `main` runs `.github/workflows/deploy-website.yml`. The deploy script fetches the latest full release, selects an Apple silicon Mac DMG installer, verifies its size and available SHA-256 digest, and includes the file in the website's own `downloads/` directory. Visitors download directly from this site. No repository or release-page links appear on the launch page. Generated `release.json` records the exact build, size, and checksum. The build fails when the latest release has no supported DMG; it never falls back to a ZIP or an older release.
 
+Release events queue a workflow run on `main` rather than deploying the release tag. This preserves the Pages environment's main-branch deployment restriction. The queuing job has only Actions dispatch permission and does not check out code or receive Pages deployment permissions.
+
 The native download starts with an empty workspace on a fresh installation. Workspace databases are created separately in the operating system’s application-data folder. Updates preserve an existing user's workspace. The browser demo alone seeds fictional data. Before publishing an app archive, run `python3 website/scripts/check-clean-bundle.py /absolute/path/to/Scope-macOS-arm64.zip`. This checks an exact list of allowed bundle files and fails if anything else, including a workspace database or attachment, is present.
 
 Use an asset name that includes `macOS-arm64`, `aarch64`, or `universal`, such as `Scope-macOS-arm64.dmg`. Keep requirements and notarization copy current in `index.html` when distribution support changes. The preview requires macOS 15+ on Apple silicon and is not Apple-notarized.
