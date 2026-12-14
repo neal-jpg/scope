@@ -44,7 +44,7 @@ async function loadRelease() {
     document.getElementById('release-description').textContent = `Version ${release.version}${release.build ? ` · Build ${release.build}` : ''} · Apple silicon`;
     const format = url.pathname.toLowerCase().endsWith('.dmg') ? 'DMG' : 'ZIP';
     const size = Number.isFinite(release.size) && release.size > 0 ? ` · ${(release.size / 1_000_000).toFixed(1)} MB` : '';
-    document.getElementById('release-size').textContent = `Apple silicon (M1 or later) · ${format} download${size}`;
+    document.getElementById('release-size').textContent = `Apple silicon (M1 or later) · ${format === 'DMG' ? 'DMG installer' : 'ZIP download'}${size}`;
   } catch {
     // The static latest-release link remains usable offline or if metadata fails.
   }

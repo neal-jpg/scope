@@ -48,14 +48,14 @@ class DemoBoundary extends Component<{children:ReactNode},{error?:Error}> {
 }
 
 async function openDemo() {
-  const [{seedWorkspace},{App,TaskPortal,initializeAppearance}] = await Promise.all([import('./seed'),import('./app-entry')]);
+  const [{seedWorkspace},{App,TaskPortal,UniversalMentions,initializeAppearance}] = await Promise.all([import('./seed'),import('./app-entry')]);
   await seedWorkspace();
   initializeAppearance();
   document.documentElement.dataset.desktopPlatform = 'browser';
   const portal = new URLSearchParams(location.search).get('portal') === 'tasks';
   if (!portal) window.name = 'scope-main';
   document.title = portal ? 'Scope — Timer Portal demo' : 'Scope — Live demo';
-  createRoot(document.getElementById('root')!).render(<>{!portal && <DemoToolbar/>}<DemoBoundary>{portal ? <TaskPortal/> : <App/>}</DemoBoundary></>);
+  createRoot(document.getElementById('root')!).render(<>{!portal && <DemoToolbar/>}<DemoBoundary><UniversalMentions/>{portal ? <TaskPortal/> : <App/>}</DemoBoundary></>);
 }
 openDemo().catch(() => {
   createRoot(document.getElementById('root')!).render(<><DemoToolbar/><div className="demo-recovery"><h1>The demo couldn’t open.</h1><p>Try reloading, or use Reset demo to restore the sample workspace.</p><button onClick={()=>location.reload()}>Reload</button><a href="../">Return to Scope</a></div></>);

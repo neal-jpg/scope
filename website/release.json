@@ -1,9 +1,9 @@
 {
   "version": "0.1.0",
-  "build": "20261211.114645",
-  "downloadUrl": "downloads/v0.1.0-build.20261211.114645/Scope-macOS-arm64.zip",
+  "build": "20261214.122838",
+  "downloadUrl": "downloads/v0.1.0-build.20261214.122838/Scope-macOS-arm64.dmg",
   "architecture": "arm64",
   "minimumMacOS": "15.0",
-  "size": 20188138,
-  "sha256": "a73ec8a3bea2cf82106fa2ff81e04ad6c15c7f5234a9233297c1a17f2984d5e6"
+  "size": 21955223,
+  "sha256": "43f426a4e1a74c994394130b05ee5072139692750ca92b9c6e20326bb9c18e35"
 }

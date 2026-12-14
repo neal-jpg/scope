@@ -12,6 +12,14 @@ const demo = join(root,'website/demo-src');
 const output = join(root,'website/demo');
 const nativeComponents = new Set(['Intelligence','AppleIntegrations','GmailIntegrations','SlackConnections','AudioSettings']);
 
+// Missing the native entry's final styles previously broke navigation. Refuse
+// to publish a demo that silently skips a newly added shared style layer.
+const nativeEntry = await readFile(join(source, 'main.tsx'), 'utf8');
+const demoEntry = await readFile(join(demo, 'app-entry.ts'), 'utf8');
+const nativeStyles = [...nativeEntry.matchAll(/import\s+['"]\.\/([^'"]+\.css)['"]/g)].map(match => match[1]);
+const demoStyles = [...demoEntry.matchAll(/import\s+['"]\.\.\/\.\.\/src\/([^'"]+\.css)['"]/g)].map(match => match[1]);
+if (JSON.stringify(nativeStyles) !== JSON.stringify(demoStyles)) throw new Error('Native entry styles changed; synchronize demo-src/app-entry.ts before publishing.');
+
 function replaceFunctionBody(code, name, body) {
   const ast = ts.createSourceFile('component.tsx',code,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
   const declaration = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name);

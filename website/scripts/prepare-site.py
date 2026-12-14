@@ -18,14 +18,14 @@ def mac_asset(assets):
     candidates = []
     for asset in assets:
         name = asset["name"].lower()
-        if not name.endswith((".zip", ".dmg")):
+        if not name.endswith(".dmg"):
             continue
         if not re.search(r"(arm64|aarch64|universal)", name):
             continue
         if not re.search(r"(macos|mac-os|darwin|aarch64|universal)", name):
             continue
         candidates.append(asset)
-    return sorted(candidates, key=lambda a: (not a["name"].endswith(".dmg"), a["name"]))[0] if candidates else None
+    return sorted(candidates, key=lambda a: a["name"])[0] if candidates else None
 
 
 def prepare():
@@ -43,7 +43,7 @@ def prepare():
             release = json.load(response)
         asset = mac_asset(release.get("assets", []))
         if not asset:
-            raise RuntimeError("Latest release has no Apple silicon Mac ZIP or DMG. Refusing to publish a stale download.")
+            raise RuntimeError("Latest release has no Apple silicon Mac DMG installer. Refusing to publish a stale or ZIP-only download.")
         tag = release["tag_name"]
         if not re.fullmatch(r"[A-Za-z0-9._-]+", tag) or Path(asset["name"]).name != asset["name"]:
             raise RuntimeError("Invalid release asset path")
