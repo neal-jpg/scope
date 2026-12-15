@@ -1,5 +1,8 @@
+import { betaSignupUrl } from './beta';
+import { ScopeMark } from '../../src/Appearance';
+
 function MacFeature({feature = 'This feature'}: {feature?: string}) {
-  return <section className="demo-mac-feature"><span aria-hidden="true">✳</span><h2>{feature} is in Scope for Mac.</h2><p>The browser demo lets you explore projects, tasks, notes, meetings, time, and connections with sample data. AI processing, live recording, and service connections run in the Mac app.</p><a href="../#download">Get Scope for Mac</a></section>;
+  return <section className="demo-mac-feature"><ScopeMark className="demo-feature-mark"/><h2>{feature} is in the Mac beta.</h2><p>Explore projects, tasks, notes, canvas, time tracking, and the Graph here. AI processing, live recording, and service connections are Mac app features. Scope is in beta and is Mac only.</p><a href={betaSignupUrl} target="_blank" rel="noopener noreferrer">Sign up for the beta</a></section>;
 }
 export const AIConfiguration = () => <MacFeature feature="AI processing" />;
 export const IntelligenceWorkspace = () => <MacFeature feature="Ask Scope" />;

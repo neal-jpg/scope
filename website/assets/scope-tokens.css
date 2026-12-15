@@ -1,0 +1,72 @@
+/* Generated from docs/design/Scope-Design-Guide.md. Run npm run design:build. */
+:root {
+  --text-xs: calc(11px * var(--font-scale, 1.15) / 1.15);
+  --text-sm: calc(12px * var(--font-scale, 1.15) / 1.15);
+  --text-md: calc(13px * var(--font-scale, 1.15) / 1.15);
+  --text-body: calc(14px * var(--font-scale, 1.15) / 1.15);
+  --text-section: calc(16px * var(--font-scale, 1.15) / 1.15);
+  --text-panel-title: calc(20px * var(--font-scale, 1.15) / 1.15);
+  --text-page-title: calc(28px * var(--font-scale, 1.15) / 1.15);
+  --text-display: calc(32px * var(--font-scale, 1.15) / 1.15);
+  --text-document: clamp(calc(28px * var(--font-scale, 1.15) / 1.15), 3vw, calc(38px * var(--font-scale, 1.15) / 1.15));
+  --text-control: var(--text-md);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-small: 4px;
+  --radius-control: 6px;
+  --radius-group: 8px;
+  --radius-menu: 12px;
+  --radius-dialog: 12px;
+  --control-compact: 28px;
+  --control-height: 32px;
+  --control-touch: 40px;
+  --icon-inline: 14px;
+  --icon-menu: 16px;
+  --icon-sidebar: 18px;
+  --icon-chrome: 17px;
+  --glass-line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --glass-tint: color-mix(in srgb, var(--sidebar) 62%, transparent);
+  --menu-bg: color-mix(in srgb, var(--panel) 86%, transparent);
+  --menu-blur: blur(24px) saturate(1.25);
+  --field-bg: color-mix(in srgb, var(--ink) 3%, transparent);
+  --surface-hover: color-mix(in srgb, var(--ink) 4%, transparent);
+  --surface-selected: color-mix(in srgb, var(--accent) 9%, transparent);
+  --duration-fast: 140ms;
+  --duration-normal: 200ms;
+  --duration-panel: 280ms;
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --ink: #25272c;
+  --muted: #666d77;
+  --soft: #646f7b;
+  --line: #e5e8ed;
+  --panel: #ffffff;
+  --canvas: #fafbfc;
+  --sidebar: #f0f2f5;
+  --danger: #b7443f;
+  --success: #35745f;
+  --warning: #8c631b;
+  --menu-shadow: 0 12px 36px #10182816, 0 2px 7px #10182808;
+}
+html[data-theme='dark'] {
+  --ink: #eceef2;
+  --muted: #a9afb9;
+  --soft: #969eaa;
+  --line: #34383f;
+  --panel: #25272d;
+  --canvas: #1d1f24;
+  --sidebar: #24272e;
+  --danger: #ee9992;
+  --success: #8bc4a9;
+  --warning: #d6b875;
+  --menu-shadow: 0 12px 36px #00000038, 0 2px 7px #00000020;
+}
+html[data-native-glass='true'] { --glass-tint:color-mix(in srgb,var(--sidebar) 24%,transparent); }

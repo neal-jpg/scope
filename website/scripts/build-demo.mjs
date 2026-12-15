@@ -47,6 +47,7 @@ await build({
         if (!updated.includes(anchor)) throw new Error('App theme bridge changed; review demo build.');
         updated = updated.replace(anchor, anchor+`\n  useEffect(() => { const update = (event: Event) => setThemeChoice((event as CustomEvent).detail); window.addEventListener('scope-site-theme-change',update); return () => window.removeEventListener('scope-site-theme-change',update); }, []);`);
         updated = updated.replace('<div className="avatar">NB</div>','<div className="avatar">JD</div>');
+        updated = updated.replace('<div className="avatar">{t("NB")}</div>','<div className="avatar">JD</div>');
       }
       if (id === join(source,'Operations.tsx')) updated = replaceFunctionBody(updated,'GlobalMeetingRecorder','return <button type="button" className="button secondary" disabled title="Live recording is available in Scope for Mac.">Mac-only recording</button>;');
       return {code:updated,map:null};
@@ -55,6 +56,7 @@ await build({
   build:{outDir:output,emptyOutDir:true,sourcemap:false,chunkSizeWarningLimit:1500},
 });
 for (const name of ['scope-white.png','scope-blue.png']) await copyFile(join(root,'public',name),join(output,name));
+await copyFile(join(source, 'DesignTokens.css'), join(root, 'website/assets/scope-tokens.css'));
 const executable = join(root,'src-tauri/target/release/bundle/macos/Scope.app/Contents/MacOS/scope');
 await writeFile(join(output,'build.json'),JSON.stringify({builtAt:new Date().toISOString(),source:'Scope React browser interface',nativeExecutableSha256:createHash('sha256').update(await readFile(executable)).digest('hex'),nativeBuiltAt:(await stat(executable)).mtime.toISOString(),storage:'isolated local browser storage',nativeFeatures:false},null,2)+'\n');
 console.log(`Built live demo: ${resolve(output)}`);

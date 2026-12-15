@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
     paths: ["website/**", ".github/workflows/deploy-website.yml"]
-  release:
-    types: [published, edited]
   workflow_dispatch:
 
 permissions:
@@ -18,21 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  refresh-release:
-    # Releases run on their tag ref. Pages permits deployments only from main,
-    # so queue a main-branch run instead of relaxing environment protections.
-    if: github.event_name == 'release'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - name: Refresh download from main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy-website.yml --repo "$GITHUB_REPOSITORY" --ref main
-
   deploy:
-    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -41,10 +25,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Prepare site and latest Mac download
+      - name: Prepare beta signup site and live demo
         run: python3 website/scripts/prepare-site.py
-        env:
-          GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
